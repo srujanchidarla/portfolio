@@ -6,6 +6,7 @@ import { EDUCATION, EXPERIENCES } from "./experience";
 import { IMPACT_PROJECTS, SKILL_CLUSTERS, SPORTS, STORY_BEATS } from "./recruiter-home";
 import { RESEARCH_ITEMS, researchHref } from "./research";
 import { LEETCODE_STREAK, LOCAL_GUIDE, SITE, WORK_AUTH } from "./site";
+import { API_GUIDE } from "./api-styles";
 import { SYSTEM_DESIGN_ESSAY } from "./system-design";
 import { NETWORK_JOURNEY, WRITING_POSTS } from "./writing";
 
@@ -104,8 +105,9 @@ export function buildKnowledge(): string {
     "## Writing and research",
     `- ${NETWORK_JOURNEY.title}: ${SITE.website}${NETWORK_JOURNEY.href} — ${NETWORK_JOURNEY.summary}`,
     `- ${SYSTEM_DESIGN_ESSAY.title}: ${SITE.website}/writing/system-design`,
+    `- ${API_GUIDE.title}: ${SITE.website}${API_GUIDE.href} — ${API_GUIDE.summary}`,
     ...RESEARCH_ITEMS.map((r) => `- ${r.title} (${r.kind}): ${SITE.website}${researchHref(r)}`),
-    ...WRITING_POSTS.map((p) => `- LinkedIn post: ${p.title}`),
+    ...WRITING_POSTS.map((p) => (p.href.startsWith("/") ? `- Note: ${p.title}: ${SITE.website}${p.href}` : `- LinkedIn post: ${p.title}`)),
 
     "## Practice and community",
     `- LeetCode: ${LEETCODE_STREAK.title} (${LEETCODE_STREAK.note}). Every solution is published automatically to AlgoChronicle.`,
@@ -123,6 +125,6 @@ export function buildKnowledge(): string {
     "## Pages to link to (use these exact paths)",
     "- Home sections: /#projects, /#experience, /#education, /#skills, /#certifications, /#writing, /#athlete, /#local-guide, /#github, /#daily-dsa, /#contact",
     `- Case studies: ${IMPACT_PROJECTS.map((p) => `/work/${p.id} (${p.title})`).join(", ")}`,
-    "- About and story: /about · Resume: /resume · google.com deep dive: /writing/google-com · System design essay: /writing/system-design",
+    "- All writing: /writing · About and story: /about · Resume: /resume · google.com deep dive: /writing/google-com · System design essay: /writing/system-design · API styles guide (REST to MCP): /writing/apis",
   ].join("\n");
 }

@@ -11,7 +11,7 @@ const COLUMNS = [
     links: [
       { label: "Work", href: "/#projects" },
       { label: "Experience", href: "/#experience" },
-      { label: "Writing", href: "/#writing" },
+      { label: "Writing", href: "/writing" },
       { label: "Research", href: "/research" },
       { label: "About", href: "/about" },
       { label: "Resume", href: SITE.resumeUrl },

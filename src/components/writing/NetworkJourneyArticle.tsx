@@ -53,7 +53,7 @@ export default function NetworkJourneyArticle() {
 
   return (
     <article className="nj">
-      <Link href="/#writing" className="sd-article__back">
+      <Link href="/writing" className="sd-article__back">
         <ArrowLeft size={16} aria-hidden="true" />
         Back to writing
       </Link>
