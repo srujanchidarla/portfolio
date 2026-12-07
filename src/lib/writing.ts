@@ -14,6 +14,15 @@ export type WritingPost = {
  */
 export const WRITING_POSTS: WritingPost[] = [
   {
+    id: "api-styles",
+    title: "REST, GraphQL, gRPC, WebSockets, Webhooks, SSE and MCP, traced message by message",
+    date: "2026-12-06",
+    summary:
+      "An interactive guide to how frontends, backends and AI agents talk: watch one real request travel the wire for each API style, compare the trade-offs, and see where MCP sits on top of ordinary APIs.",
+    tags: ["APIs", "MCP", "Backend"],
+    href: "/writing/apis",
+  },
+  {
     id: "networking-to-microservices",
     title: "TCP backpressure taught me more about microservices than most blog posts",
     date: "2026-08-22",
