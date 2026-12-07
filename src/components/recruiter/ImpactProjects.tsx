@@ -76,6 +76,12 @@ function Slide({ project, index, total }: { project: Project; index: number; tot
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           ) : null}
+          {"chromeStoreHref" in project && project.chromeStoreHref ? (
+            <a href={project.chromeStoreHref} target="_blank" rel="noopener noreferrer" className="wk-link">
+              Chrome extension
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : null}
           {"appStoreHref" in project && project.appStoreHref ? <AppStoreBadge href={project.appStoreHref} /> : null}
         </div>
       </div>

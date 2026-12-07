@@ -146,6 +146,10 @@ export const PROJECTS: Project[] = [
         href: "https://apps.apple.com/app/id6822800371",
       },
       {
+        label: "Chrome Web Store",
+        href: "https://chromewebstore.google.com/detail/kafnjfbonhbmoibbckgbdmnkbmmaengg",
+      },
+      {
         label: "DSA Repo",
         href: "https://github.com/srujanchidarla/dsa-problems",
       },

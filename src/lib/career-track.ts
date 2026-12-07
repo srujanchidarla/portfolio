@@ -87,6 +87,14 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     stat: { value: "iOS", label: "App Store" },
   },
   {
+    year: "2026",
+    when: "Dec",
+    title: "AlgoChronicle for Chrome",
+    detail: "A side panel beside any LeetCode or NeetCode problem: company tags, earned hints, and failed runs explained.",
+    kind: "ship",
+    stat: { value: "Chrome", label: "Web Store" },
+  },
+  {
     year: "Now",
     title: "Next lap: your team",
     detail: "1,000+ GitHub contributions and a 50-day LeetCode badge. Looking for an entry-level SWE role.",

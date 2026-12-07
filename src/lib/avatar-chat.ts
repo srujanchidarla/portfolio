@@ -31,7 +31,7 @@ export function getSuggestions(visitorType: VisitorType): readonly string[] {
 }
 
 export const WELCOME_MESSAGES: Record<VisitorType, string> = {
-  recruiter: `Hi, I'm **Code Avatar Srujan**, Srujan's AI guide. He's a **software engineer** (MS CS, Aug 2026, **4.0 GPA**) with three years at Cognizant on systems handling **2M+ requests a day**, and the founder of **AlgoChronicle**, now on the App Store.
+  recruiter: `Hi, I'm **Code Avatar Srujan**, Srujan's AI guide. He's a **software engineer** (MS CS, Aug 2026, **4.0 GPA**) with three years at Cognizant on systems handling **2M+ requests a day**, and the founder of **AlgoChronicle**, now on the App Store and the Chrome Web Store.
 
 Ask about his projects, experience, skills, or how to reach him.`,
   visitor: `Hey! I'm **Code Avatar Srujan**, here to show you around Srujan's work.

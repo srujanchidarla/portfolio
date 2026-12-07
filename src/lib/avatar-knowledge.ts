@@ -25,10 +25,12 @@ export function projectLinks(project: Project): string[] {
   const links = [`Case study: ${SITE.website}/work/${project.id}`];
   const live = field(project, "liveHref");
   const appStore = field(project, "appStoreHref");
+  const chrome = field(project, "chromeStoreHref");
   const repo = field(project, "href");
   const dsa = field(project, "dsaRepoHref");
   if (live) links.push(`Live: ${live}`);
   if (appStore) links.push(`App Store (iPhone): ${appStore}`);
+  if (chrome) links.push(`Chrome Web Store (extension): ${chrome}`);
   if (repo) links.push(`${project.id === "jobhuntos" ? "Chrome Web Store" : "GitHub"}: ${repo}`);
   if (dsa) links.push(`DSA solutions repo: ${dsa}`);
   return links;

@@ -130,20 +130,20 @@ export const IMPACT_PROJECTS = [
   {
     id: "algochronicle",
     title: "AlgoChronicle",
-    tag: "DSA · Learning Platform · Live on the App Store",
-    role: "Founder & developer · full-stack product, Firebase, the iOS and Android apps, and the automation pipeline",
+    tag: "DSA · Learning Platform · App Store & Chrome Web Store",
+    role: "Founder & developer · full-stack product, Firebase, the iOS and Android apps, the Chrome extension, and the automation pipeline",
     previewImage: "/project-previews/algochronicle.jpg",
     lanes: ["Backend", "Full-Stack"],
     journey: "A free DSA course that grew from my own coding journal",
     problem:
       "DSA prep is scattered across platforms, hard to sustain without a plan, and progress doesn't carry over — so people start strong and quit by week two.",
     solution:
-      "A free roadmap of 199 hand-picked problems across 16 levels, each with a concept lesson, an animated visualizer, and an in-browser code editor for Python, Java, and C++. Interview tags cover 419 companies, and a study plan turns your target companies, interview date, and daily time into a day-by-day schedule. Connect LeetCode and solved problems tick themselves, and spaced-repetition reviews — plus a personal memory curve — keep what you learn from fading.",
+      "A free roadmap of 199 hand-picked problems across 16 levels, each with a concept lesson, an animated visualizer, and an in-browser code editor for Python, Java, and C++. Interview tags cover 419 companies, and a study plan turns your target companies, interview date, and daily time into a day-by-day schedule. Connect LeetCode and solved problems tick themselves, and spaced-repetition reviews — plus a personal memory curve — keep what you learn from fading. A Chrome extension brings it beside any LeetCode or NeetCode problem: which companies ask it, hints that unlock after an honest 20-minute try, and failed runs explained line by line.",
     learned:
       "Designing one product for very different users — first-timers, casual practicers, and people with interviews in three weeks — so the homepage, plans, and reminders adapt to each. Also real production engineering: the site was paused for exceeding Vercel's free-tier CPU limit, which forced a rebuild around page caching, idempotent background jobs, and a single-document leaderboard — repeat page loads went from ~290ms of server work to ~2ms.",
-    result: "Live on the web and the App Store",
+    result: "Live on the web, the App Store, and the Chrome Web Store",
     resultDetail:
-      "199 problems in 16 levels, 379 tested optimal solutions, interview tags for 419 companies, and an iPhone app on the App Store, with Android in testing.",
+      "199 problems in 16 levels, 379 tested optimal solutions, interview tags for 419 companies, and an iPhone app on the App Store (Android in testing), and a Chrome extension on the Chrome Web Store.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -153,11 +153,13 @@ export const IMPACT_PROJECTS = [
       "Tailwind",
       "Capacitor (iOS)",
       "Android (TWA)",
+      "Chrome Extension",
     ],
     color: "#22c55e",
     href: "https://github.com/srujanchidarla/algochronicle",
     liveHref: "https://www.algochronicle.com/",
     appStoreHref: "https://apps.apple.com/app/id6822800371",
+    chromeStoreHref: "https://chromewebstore.google.com/detail/kafnjfbonhbmoibbckgbdmnkbmmaengg",
     dsaRepoHref: "https://github.com/srujanchidarla/dsa-problems",
   },
   {

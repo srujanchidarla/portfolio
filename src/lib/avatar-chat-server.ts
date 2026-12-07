@@ -35,7 +35,7 @@ type Project = (typeof IMPACT_PROJECTS)[number];
 const PROJECT_ALIASES: Record<string, RegExp> = {
   algochronicle: /algo ?chronicle|dsa (platform|app|course)|app store|iphone|\bios\b/,
   campfirechai: /wildmate|campfire|outdoor|hik(e|ing)|trip/,
-  jobhuntos: /job ?hunt|chrome (extension|web store)|autofill/,
+  jobhuntos: /job ?hunt|autofill|job application/,
   neocortex: /neocortex|jarvis|life ?os|agents?\b/,
   agriwise: /agri|farm/,
   studyglobal: /study ?(chapter|global)|study abroad|international student/,
@@ -70,9 +70,16 @@ export function getFallbackResponse(userMessage: string, visitorType: VisitorTyp
   const q = userMessage.toLowerCase();
 
   if (has(q, /app store|iphone|\bios\b|mobile app/)) {
-    return `Yes. **AlgoChronicle**, the free DSA learning platform Srujan founded and built, is **live on the App Store** for iPhone, free and with no ads. Android is in testing.
+    return `Yes. **AlgoChronicle**, the free DSA learning platform Srujan founded and built, is **live on the App Store** for iPhone, free and with no ads. Android is in testing, and there's a [Chrome extension](https://chromewebstore.google.com/detail/kafnjfbonhbmoibbckgbdmnkbmmaengg) too.
 
 [Download on the App Store](https://apps.apple.com/app/id6822800371) · [Case study](/work/algochronicle) · [Website](https://www.algochronicle.com/)`;
+  }
+
+  if (has(q, /chrome|extension/)) {
+    return `He has two Chrome extensions on the Chrome Web Store:
+
+- **AlgoChronicle** — a side panel beside any LeetCode or NeetCode problem: which companies ask it, hints that unlock after a 20-minute honest try, failed runs explained, and spaced reviews. Free, no account. [Install](https://chromewebstore.google.com/detail/kafnjfbonhbmoibbckgbdmnkbmmaengg) · [Case study](/work/algochronicle)
+- **JobHuntOS** — AI job-application autofill across 100+ ATS formats. [Case study](/work/jobhuntos)`;
   }
 
   const named = IMPACT_PROJECTS.find((p) => PROJECT_ALIASES[p.id]?.test(q) || q.includes(p.title.toLowerCase()));
@@ -99,7 +106,7 @@ More in [Education](/#education).`;
 
 ${EXPERIENCES.map((x) => `- **${x.company}** — ${x.role} (${x.type}), ${x.duration}. ${x.achievements[0]}.`).join("\n")}
 
-He also founded and built **AlgoChronicle**, now on the App Store. See [Experience](/#experience).`;
+He also founded and built **AlgoChronicle**, now on the App Store and the Chrome Web Store. See [Experience](/#experience).`;
   }
 
   if (has(q, /skill|stack|tech|language|framework|know/)) {

@@ -39,7 +39,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     summary:
       "A free DSA path that remembers what you solved and builds a plan around the interview you actually have.",
     product:
-      "AlgoChronicle is for people who start strong and quit by week two. One product adapts to three different learners — a complete beginner, someone practicing casually, and someone interviewing in three weeks — changing the homepage, the plan, and the reminders depending on who's looking at it. It runs in the browser with no setup, and on iPhone through the App Store, with Android in testing.",
+      "AlgoChronicle is for people who start strong and quit by week two. One product adapts to three different learners — a complete beginner, someone practicing casually, and someone interviewing in three weeks — changing the homepage, the plan, and the reminders depending on who's looking at it. It runs in the browser with no setup, and on iPhone through the App Store, with Android in testing. A free Chrome extension opens a side panel beside any LeetCode or NeetCode problem — no account, and progress stays in the browser.",
     aspects: [
       {
         title: "The path",
@@ -59,6 +59,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "Turned it into a course: a 16-level roadmap, concept lessons, optimal solutions, and an animated visualizer for every pattern.",
       "Added accounts with synced progress, push reminders, a company-and-date study planner, and native apps: the iPhone app is on the App Store, Android is in closed testing.",
       "Layered in the learning science — spaced-repetition reviews, a personal memory curve, concept drills before problems — then rebuilt the backend for scale after a production incident forced the issue.",
+      "Shipped a Chrome extension that meets learners where they practice: company tags beside each LeetCode or NeetCode problem, hints that unlock after a 20-minute honest try, failed runs explained down to the line, reviews at 1 day, 1 week and 1 month, and a readiness score on job postings.",
     ],
     challenges: [
       {
@@ -83,7 +84,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       { value: "74k+", label: "Lines of TypeScript" },
     ],
     layers: [
-      { name: "Clients", parts: ["Next.js web", "Android (TWA)", "iOS (Capacitor)"], note: "One product on the web, the App Store, and Android." },
+      { name: "Clients", parts: ["Next.js web", "iOS (Capacitor)", "Android (TWA)", "Chrome extension"], note: "One product on the web, the App Store, Android, and the Chrome Web Store." },
       { name: "Practice engine", parts: ["Code editor", "Pyodide (WASM)", "17 visualizer families"], note: "Code runs against real test cases in the browser." },
       { name: "Edge & API", parts: ["Time-based page caching", "21 API routes", "LeetCode proxy"], note: "Repeat page views served from the edge in ~2ms." },
       { name: "Data & jobs", parts: ["Firebase", "Firestore", "GitHub Actions"], note: "A webhook pushes every solve in; background jobs are idempotent." },

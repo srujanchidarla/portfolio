@@ -21,6 +21,7 @@ const TICKER = [
   "99.9% uptime",
   "MS CS · 4.0 GPA",
   "7 apps shipped",
+  "AlgoChronicle on the App Store & Chrome Web Store",
   "JobHuntOS on the Chrome Web Store",
   `LeetCode ${LEETCODE_STREAK.title}`,
   `Google Local Guide L${LOCAL_GUIDE.level} · ${LOCAL_GUIDE.views} views`,

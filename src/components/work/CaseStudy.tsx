@@ -22,6 +22,9 @@ function linksFor(project: Project) {
   if ("liveHref" in project && project.liveHref) {
     links.push({ label: "Live site", href: project.liveHref });
   }
+  if ("chromeStoreHref" in project && project.chromeStoreHref) {
+    links.push({ label: "Chrome extension", href: project.chromeStoreHref });
+  }
   if ("href" in project && project.href) {
     links.push({
       label: project.id === "jobhuntos" ? "Chrome Web Store" : "GitHub",

@@ -149,12 +149,16 @@ export default function ResumeDocument() {
         <div className="resume-doc__job">
           <div className="resume-doc__job-top">
             <h3>AlgoChronicle — Full-Stack DSA Learning Platform</h3>
-            <span>Founder &amp; developer · Web + App Store · Next.js · Firebase</span>
+            <span>Founder &amp; developer · Web, App Store, Chrome Web Store · Next.js · Firebase</span>
           </div>
           <ul>
             <li>
               Free DSA platform: 199-problem roadmap, interview prep for 419 companies, adaptive
               study plans, and spaced reviews
+            </li>
+            <li>
+              Chrome extension: a side panel beside LeetCode/NeetCode problems with company tags,
+              time-gated hints, failed runs explained, and readiness scores on job postings
             </li>
             <li>
               Hourly jobs for time-zone-aware push reminders and LeetCode sync; push-to-publish
