@@ -20,7 +20,7 @@ export default function SystemDesignArticle({ embedded = false, onClose }: Props
   return (
     <article className={`sd-article${embedded ? " sd-article--embedded" : ""}`}>
       {!embedded ? (
-        <Link href="/#writing" className="sd-article__back">
+        <Link href="/writing" className="sd-article__back">
           <ArrowLeft size={16} aria-hidden="true" />
           Back to writing
         </Link>
@@ -81,7 +81,7 @@ export default function SystemDesignArticle({ embedded = false, onClose }: Props
             Open full page
           </Link>
         ) : (
-          <Link href="/#writing" className="btn-secondary">
+          <Link href="/writing" className="btn-secondary">
             Back to homepage writing
           </Link>
         )}

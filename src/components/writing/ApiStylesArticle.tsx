@@ -282,7 +282,7 @@ export default function ApiStylesArticle() {
 
   return (
     <article className="ap">
-      <Link href="/#writing" className="sd-article__back">
+      <Link href="/writing" className="sd-article__back">
         <ArrowLeft size={16} aria-hidden="true" />
         Back to writing
       </Link>

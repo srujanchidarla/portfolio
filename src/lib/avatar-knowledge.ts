@@ -125,6 +125,6 @@ export function buildKnowledge(): string {
     "## Pages to link to (use these exact paths)",
     "- Home sections: /#projects, /#experience, /#education, /#skills, /#certifications, /#writing, /#athlete, /#local-guide, /#github, /#daily-dsa, /#contact",
     `- Case studies: ${IMPACT_PROJECTS.map((p) => `/work/${p.id} (${p.title})`).join(", ")}`,
-    "- About and story: /about · Resume: /resume · google.com deep dive: /writing/google-com · System design essay: /writing/system-design · API styles guide (REST to MCP): /writing/apis",
+    "- All writing: /writing · About and story: /about · Resume: /resume · google.com deep dive: /writing/google-com · System design essay: /writing/system-design · API styles guide (REST to MCP): /writing/apis",
   ].join("\n");
 }

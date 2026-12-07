@@ -212,6 +212,11 @@ export default function WritingSection() {
         </ol>
 
         <div className="wr-foot">
+          <Link href="/writing" className="wk-link">
+            <BookOpen size={15} aria-hidden="true" />
+            See all writing
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
           <Link href="/research" className="wk-link">
             <BookOpen size={15} aria-hidden="true" />
             Research &amp; ideas

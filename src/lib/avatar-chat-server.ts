@@ -155,8 +155,9 @@ See [Off track](/#athlete).`;
 
 - [What really happens when you type google.com](/writing/google-com) — the full trip, packet by packet
 - [System design in the AI era](/writing/system-design)
+- [REST, GraphQL, gRPC, WebSockets, SSE and MCP, traced message by message](/writing/apis)
 
-More in [Writing](/#writing).`;
+More in [Writing](/writing).`;
   }
 
   if (has(q, /reach|contact|email|connect|call|hire|linkedin|talk|meet|available/)) {
