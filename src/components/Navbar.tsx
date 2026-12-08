@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/#projects", label: "Work", num: "01" },
   { href: "/#experience", label: "Experience", num: "03" },
   { href: "/writing", label: "Writing", num: "07" },
+  { href: "/#open-source", label: "Open source", num: "09" },
   { href: "/about", label: "About", num: "08" },
   { href: "/#contact", label: "Contact", num: "10" },
 ];

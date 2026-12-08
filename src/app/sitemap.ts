@@ -3,6 +3,7 @@ import { getAllLegalSlugs } from "@/lib/legal";
 import { IMPACT_PROJECTS } from "@/lib/recruiter-home";
 import { RESEARCH_ITEMS } from "@/lib/research";
 import { SITE } from "@/lib/site";
+import { OPEN_SOURCE_TOOLS } from "@/lib/open-source";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.website;
@@ -40,6 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...OPEN_SOURCE_TOOLS.map((tool) => ({
+      url: `${base}${tool.href}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${base}/writing/google-com`,
       lastModified: new Date(),

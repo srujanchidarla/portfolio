@@ -4,6 +4,7 @@ import "./globals.css";
 import "./splits.css";
 import "./moves.css";
 import "./scroll.css";
+import "./oss.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { BootProvider } from "@/components/BootProvider";
 import BootLoader from "@/components/BootLoader";
