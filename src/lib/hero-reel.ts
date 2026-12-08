@@ -1,3 +1,4 @@
+import { MCP_SCOPE } from "@/lib/open-source";
 import { LEETCODE_STREAK, LOCAL_GUIDE, SITE_IMAGES, SPORTS_CERTIFICATES } from "@/lib/site";
 
 export const HERO_REEL_INTERVAL_MS = 3200;
@@ -13,6 +14,16 @@ export type HeroReelItem =
       href: string;
       lead: string;
       line: string;
+    }
+  | {
+      /** An open-source tool, drawn as a tiny live timeline instead of an image. */
+      id: string;
+      kind: "tool";
+      label: string;
+      href: string;
+      eyebrow: string;
+      title: string;
+      blurb: string;
     }
   | {
       id: string;
@@ -48,7 +59,7 @@ export const HERO_PRODUCT_LOGOS = [
   },
 ] as const;
 
-/** Tight feed: who I am → shipped work → proof → athlete. */
+/** Tight feed: who I am → shipped work → open source → proof → athlete. */
 export const HERO_REEL_ITEMS: HeroReelItem[] = [
   {
     id: "identity",
@@ -81,6 +92,15 @@ export const HERO_REEL_ITEMS: HeroReelItem[] = [
     image: HERO_PRODUCT_LOGOS[1].image,
     objectPosition: "center center",
     mediaClass: "hero__reel-media--logo",
+  },
+  {
+    id: MCP_SCOPE.id,
+    kind: "tool",
+    label: MCP_SCOPE.name,
+    href: MCP_SCOPE.href,
+    eyebrow: "Open source · npm",
+    title: MCP_SCOPE.name,
+    blurb: "Live debugger for AI agent tool calls",
   },
   {
     id: "leetcode",

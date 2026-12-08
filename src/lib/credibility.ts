@@ -92,6 +92,7 @@ export const OPEN_SOURCE: ProfileHighlight = {
   title: "Open Source & Tools",
   subtitle: "Shipped extensions used in real workflows",
     items: [
+      "mcp-scope — open-source MCP traffic debugger published on npm (TypeScript, zero dependencies, CI on Linux, macOS and Windows)",
       "Neocortex — local-first Jarvis Life OS with 15 AI agents (FastAPI, Next.js, Expo)",
       "CampfireChai (Wildmate) — live outdoor community app for adventurers (React, Node, MongoDB, Socket.io)",
       "JobHuntOS — AI Chrome extension for job search (MV3, LLM routing, Chrome Web Store)",

@@ -6,6 +6,7 @@ import type { ContributionDay, GitHubActivityData } from "@/lib/github";
 import LapHeader from "@/components/fx/LapHeader";
 import LocalTime from "@/components/fx/LocalTime";
 import WeeklyRhythm from "@/components/github/WeeklyRhythm";
+import OpenSourceTools from "@/components/open-source/OpenSourceTools";
 
 const LEVEL_COLORS = [
   "var(--gh-level-0)",
@@ -298,13 +299,13 @@ export default function GitHubActivityClient({ data }: { data: GitHubActivityDat
       <div className="wrap">
         <LapHeader
           lap="09"
-          eyebrow="Open source activity"
+          eyebrow="Open source"
           title={
             <>
               Code, <em>in public</em>
             </>
           }
-          lede={`${data.totalRepos} repositories and ${data.totalContributions.toLocaleString()} contributions this year — pulled live from my GitHub.`}
+          lede={`Developer tools I publish for anyone to use, then ${data.totalRepos} repositories and ${data.totalContributions.toLocaleString()} contributions this year, pulled live from my GitHub.`}
         >
           <div className="github-profile-meta">
             <a
@@ -322,6 +323,8 @@ export default function GitHubActivityClient({ data }: { data: GitHubActivityDat
             </span>
           </div>
         </LapHeader>
+
+        <OpenSourceTools />
 
         <div className="github-stats">
           <div className="github-stat-card">

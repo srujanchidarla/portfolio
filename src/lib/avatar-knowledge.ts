@@ -9,6 +9,7 @@ import { LEETCODE_STREAK, LOCAL_GUIDE, SITE, WORK_AUTH } from "./site";
 import { API_GUIDE } from "./api-styles";
 import { SYSTEM_DESIGN_ESSAY } from "./system-design";
 import { NETWORK_JOURNEY, WRITING_POSTS } from "./writing";
+import { OPEN_SOURCE_TOOLS } from "./open-source";
 
 /**
  * Everything the avatar knows about Srujan, generated from the same data the site renders.
@@ -90,6 +91,18 @@ export function buildKnowledge(): string {
 
     "## Projects (he is the sole builder of each unless stated)",
     ...IMPACT_PROJECTS.map(projectSection),
+    "## Open source he publishes",
+    ...OPEN_SOURCE_TOOLS.map((t) =>
+      [
+        `### ${t.name} (${t.kind}, v${t.version}, ${t.license})`,
+        `${t.tagline} ${t.summary}`,
+        `- Install: \`${t.install}\` (npm package ${t.pkg})`,
+        `- Facts: ${t.stats.map((s) => `${s.value} ${s.label}`).join("; ")}`,
+        `- Works with: ${t.hosts.join(", ")}`,
+        `- Guide: ${SITE.website}${t.href} · Source: ${t.repo} · npm: ${t.npm}`,
+      ].join("\n")
+    ),
+
     "### Smaller tools",
     ...OPEN_SOURCE.items.filter((i) => /PixelPeek|TrueScreenshot/.test(i)).map((i) => `- ${i}`),
 
@@ -125,8 +138,8 @@ export function buildKnowledge(): string {
     ...STORY_BEATS.map((b) => `- ${b.year} · ${b.title}: ${b.text}`),
 
     "## Pages to link to (use these exact paths)",
-    "- Home sections: /#projects, /#experience, /#education, /#skills, /#certifications, /#writing, /#athlete, /#local-guide, /#github, /#daily-dsa, /#contact",
+    "- Home sections: /#projects, /#experience, /#education, /#skills, /#certifications, /#writing, /#athlete, /#local-guide, /#open-source, /#github, /#daily-dsa, /#contact",
     `- Case studies: ${IMPACT_PROJECTS.map((p) => `/work/${p.id} (${p.title})`).join(", ")}`,
-    "- All writing: /writing · About and story: /about · Resume: /resume · google.com deep dive: /writing/google-com · System design essay: /writing/system-design · API styles guide (REST to MCP): /writing/apis",
+    `- All writing: /writing · About and story: /about · Resume: /resume · google.com deep dive: /writing/google-com · System design essay: /writing/system-design · API styles guide (REST to MCP): /writing/apis · ${OPEN_SOURCE_TOOLS.map((t) => `${t.name} guide: ${t.href}`).join(" · ")}`,
   ].join("\n");
 }

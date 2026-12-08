@@ -14,6 +14,42 @@ import {
 const SLIDE_HEIGHT = 236;
 const SLIDE_HEIGHT_COMPACT = 210;
 
+/** Short labels so the tool name still fits in the 196px dock. */
+const SCOPE_ROWS = [
+  { dir: "H→S", method: "call", sub: "get-sum", tail: "req" },
+  { dir: "S→H", method: "progress", sub: "", tail: "3/5", tone: "note" },
+  { dir: "S→H", method: "result", sub: "get-sum", tail: "4 ms" },
+  { dir: "S→H", method: "call", sub: "nope", tail: "error", tone: "err" },
+] as const;
+
+/** A miniature mcp-scope timeline: rows arrive one by one, like the real UI. */
+function MiniScope() {
+  return (
+    <span className="mini-scope">
+      <span className="mini-scope__bar">
+        <b>
+          mcp<i>·</i>scope
+        </b>
+        <em>live</em>
+      </span>
+      {SCOPE_ROWS.map((row, i) => (
+        <span
+          key={i}
+          className={`mini-scope__row${"tone" in row ? ` is-${row.tone}` : ""}`}
+          style={{ ["--row" as string]: i }}
+        >
+          <span className={row.dir === "H→S" ? "mini-scope__in" : "mini-scope__out"}>{row.dir}</span>
+          <span className="mini-scope__m">
+            {row.method}
+            {row.sub ? <small> · {row.sub}</small> : null}
+          </span>
+          <span className="mini-scope__t">{row.tail}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function ReelCard({ item, certIndex }: { item: HeroReelItem; certIndex: number }) {
   if (item.kind === "text") {
     return (
@@ -24,6 +60,21 @@ function ReelCard({ item, certIndex }: { item: HeroReelItem; certIndex: number }
           <br />
           and ship the rest.
         </p>
+      </div>
+    );
+  }
+
+  if (item.kind === "tool") {
+    return (
+      <div className="hero__reel-card">
+        <span className="hero__reel-media hero__reel-media--scope" aria-hidden="true">
+          <MiniScope />
+        </span>
+        <span className="hero__reel-meta">
+          <span className="hero__reel-eyebrow">{item.eyebrow}</span>
+          <strong className="hero__reel-mono">{item.title}</strong>
+          <span className="hero__reel-blurb">{item.blurb}</span>
+        </span>
       </div>
     );
   }
