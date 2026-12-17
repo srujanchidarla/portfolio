@@ -97,7 +97,7 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
   {
     year: "Now",
     title: "Next lap: your team",
-    detail: "1,000+ GitHub contributions and a 50-day LeetCode badge. Looking for an entry-level SWE role.",
+    detail: "1,000+ GitHub contributions and a 100-day LeetCode badge. Looking for an entry-level SWE role.",
     kind: "now",
   },
 ];

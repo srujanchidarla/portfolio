@@ -121,7 +121,7 @@ export default async function DailyDSA() {
           >
             <span className="dsa__badge-media">
               <Image
-                src={SITE_IMAGES.leetcode50Days}
+                src={SITE_IMAGES.leetcode100Days}
                 alt=""
                 width={575}
                 height={1024}

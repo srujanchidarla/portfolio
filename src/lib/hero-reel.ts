@@ -109,7 +109,7 @@ export const HERO_REEL_ITEMS: HeroReelItem[] = [
     href: "#daily-dsa",
     eyebrow: "LeetCode",
     title: LEETCODE_STREAK.title,
-    image: SITE_IMAGES.leetcode50Days,
+    image: SITE_IMAGES.leetcode100Days,
     objectPosition: "center 38%",
   },
   {
