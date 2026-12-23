@@ -731,6 +731,65 @@
   color: var(--vb-paper);
 }
 
+/* Part 3 teaser for /bucket-list */
+.vs-bucket-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.vs-bucket-picks a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fbf6ea;
+  box-shadow: 0 6px 18px rgba(60, 40, 20, 0.1);
+  color: var(--vb-ink);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.vs-bucket-picks a:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+}
+.vs-bucket-picks strong {
+  display: block;
+  font-size: 15.5px;
+}
+.vs-bucket-picks small {
+  font-size: 13.5px;
+  color: #6b5f50;
+}
+.vs-bucket-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--vb-ink);
+  color: var(--vb-yellow);
+}
+.vs-bucket-cta {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  margin-bottom: clamp(40px, 6vw, 72px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--vb-ink);
+  color: var(--vb-yellow);
+  font-weight: 700;
+  text-decoration: none;
+}
+.vs-bucket-cta:hover {
+  background: #000;
+}
+
 @media (max-width: 860px) {
   .vs-scene {
     grid-template-columns: 1fr;
