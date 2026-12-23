@@ -309,6 +309,11 @@ export default function HeroRecruiter() {
               My vision board
               <ArrowUpRight size={14} aria-hidden="true" className="hx__vision-go" />
             </Link>
+            <Link href="/bucket-list" className="hx__vision">
+              <span className="hx__vision-tag">Life</span>
+              My bucket list
+              <ArrowUpRight size={14} aria-hidden="true" className="hx__vision-go" />
+            </Link>
           </div>
 
           <div className="hx__social-row hx-in" style={{ animationDelay: "1.15s" }}>
