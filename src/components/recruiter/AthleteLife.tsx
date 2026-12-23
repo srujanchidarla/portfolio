@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Medal } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Medal, ArrowUpRight } from "lucide-react";
 import { ATHLETE_MEDIA, SPORTS_CERTIFICATES } from "@/lib/site";
 import { SPORTS } from "@/lib/recruiter-home";
 import LapHeader from "@/components/fx/LapHeader";
@@ -141,6 +142,10 @@ export default function AthleteLife() {
             <Ball className="ot__kick-ball" />
             Kick it again
           </button>
+          <Link href="/2027" className="ot__vision">
+            My 2027 vision board
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </LapHeader>
 
         <div className="ot__stage" ref={stageRef}>
