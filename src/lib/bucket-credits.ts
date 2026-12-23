@@ -1,0 +1,38 @@
+/** Wikimedia Commons credits for photos in public/images/bucket/. Generated from the Commons API. */
+
+export type PhotoCredit = { artist: string; license: string; source: string };
+
+export const BUCKET_PHOTO_CREDITS: Record<string, PhotoCredit> = {
+  "alaska": { artist: "Denali National Park and Preserve", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Wonder_Lake_and_Denali.jpg" },
+  "andaman": { artist: "Harvinder Chandigarh", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Radha_Nagar_beach,_Havelock_Island,_Andamn,_India-_Sun_set_view.jpg" },
+  "angel-falls": { artist: "Rich Childs", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:SaltoAngel1.jpg" },
+  "antarctica": { artist: "Christopher Michel", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Neko_Harbour_(8369524725).jpg" },
+  "appalachian": { artist: "Idawriter", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:VT_Students_on_McAfee%27s_Knob_during_winter_-_panoramio.jpg" },
+  "blue-grotto": { artist: "Frédéric de Goldschmidt www.frederic.net", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Grotta_azzurra.jpg" },
+  "cambodia": { artist: "Bjørn Christian Tørrissen", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg" },
+  "cappadocia": { artist: "Arian Zwegers from Brussels, Belgium", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg" },
+  "christmas-island": { artist: "DIAC images", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Christmas_Island_(5774532171).jpg" },
+  "corvo": { artist: "Dreizung", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Azoren_Corvo.jpg" },
+  "dog-sled": { artist: "Femundløpet Presse from Røros, Norge", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Trond_Hansen_(8436514576).jpg" },
+  "dolomites": { artist: "Tiia Monto", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg" },
+  "everest": { artist: "Rdevany", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg" },
+  "faroe": { artist: "Mike Maguire", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:G%C3%A1sadalur_(51256491640).jpg" },
+  "galapagos": { artist: "Diego Delso", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Lobo_marino_(Zalophus_californianus_wollebaeki),_Punta_Pitt,_isla_de_San_Crist%C3%B3bal,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-24,_DD_11.JPG" },
+  "grand-canyon-raft": { artist: "Lennart Sikkema", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg" },
+  "havasupai": { artist: "Gonzo fan2007", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:New_havasu_falls.JPG" },
+  "hawaii": { artist: "Gh5046 at English Wikipedia", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Kalalau_Valley_viewed_from_the_Na_Pali_Kona_Forest_Reserve_Pihea_Trail.jpg" },
+  "iceland": { artist: "Molechaser", license: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg" },
+  "japan": { artist: "Suicasmo", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg" },
+  "jasper": { artist: "Chensiyuan", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:1_lake_louise_pano_2019.jpg" },
+  "kundalika": { artist: "Samy293", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Kundalika.jpg" },
+  "manta": { artist: "Shiyam ElkCloner", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Dharavandhoo_Thila_-_Manata_Black_Pearl.JPG" },
+  "meteora": { artist: "Stathis floros", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Meteora%27s_monastery_2.jpg" },
+  "norway": { artist: "kallerna", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Trolltunga_2017.jpg" },
+  "oeschinen": { artist: "Günter Seggebäing, Coesfeld", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:20190725_Oeschinensee-Panorama,_Kandersteg_(06540-42_stitch).jpg" },
+  "olperer": { artist: "kallerna", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Zillertal_Alps_aerial.jpg" },
+  "skydive": { artist: "SkydivePhoto", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Parachute_Descent.jpg" },
+  "uyuni": { artist: "Anouchka Unel", license: "FAL", source: "https://commons.wikimedia.org/wiki/File:Salar_Uyuni_au01.jpg" },
+  "vesuvius": { artist: "pietro scerrato", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Il_cratere_del_Vulcano_-_panoramio.jpg" },
+  "wonders": { artist: "Draceane", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg" },
+  "zambezi": { artist: "Diego Delso", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg" },
+};

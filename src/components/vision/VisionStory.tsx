@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { VISION_SCENES, type VisionScene } from "@/lib/vision-2027";
 import { SITE } from "@/lib/site";
+import { BUCKET_ITEMS, NEXT_UP_2027 } from "@/lib/bucket-list";
+import { BucketIconView } from "@/components/bucket/icons";
 
 const PARTS = [
   {
@@ -119,6 +121,43 @@ function Scene({ scene, index }: { scene: VisionScene; index: number }) {
   );
 }
 
+function BucketTeaser() {
+  const done = BUCKET_ITEMS.filter((b) => b.status === "done").length;
+  const picks = NEXT_UP_2027.slice(0, 6)
+    .map((n) => ({ ...n, item: BUCKET_ITEMS.find((b) => b.id === n.id) }))
+    .filter((n) => n.item);
+  return (
+    <div className="vs-part vs-bucket">
+      <div className="vs-part-head">
+        <p className="vs-eyebrow">Part 3 · Bucket list</p>
+        <h2>The longer list</h2>
+        <p>
+          The board is one year. The bucket list is the rest of my life: {BUCKET_ITEMS.length} things to do, see, learn
+          and build, {done} already ticked. These are the ones I want to start in 2027.
+        </p>
+      </div>
+      <ol className="vs-bucket-picks">
+        {picks.map(({ id, why, item }) => (
+          <li key={id}>
+            <Link href={`/bucket-list#bl-${id}`}>
+              <span className="vs-bucket-icon">
+                <BucketIconView name={item!.icon} size={20} />
+              </span>
+              <span>
+                <strong>{item!.title}</strong>
+                <small>{why}</small>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <Link className="vs-bucket-cta" href="/bucket-list">
+        See the full bucket list and my dream farmhouse in 3D →
+      </Link>
+    </div>
+  );
+}
+
 export default function VisionStory() {
   return (
     <section id="story" className="vs" aria-labelledby="vs-heading">
@@ -152,6 +191,8 @@ export default function VisionStory() {
           </div>
         ))}
 
+        <BucketTeaser />
+
         <footer className="vs-outro">
           <p className="vs-motto">
             <span>Ship it.</span> <span>Then ship the next one.</span>
@@ -159,6 +200,7 @@ export default function VisionStory() {
           <p>Thanks for reading. If you&apos;re building something and need an engineer who ships, I&apos;d love to talk.</p>
           <div className="vs-outro-links">
             <a href="#board">Back to the board ↑</a>
+            <Link href="/bucket-list">Bucket list</Link>
             <Link href="/">Portfolio</Link>
             <a href={SITE.github} target="_blank" rel="noopener noreferrer">
               GitHub

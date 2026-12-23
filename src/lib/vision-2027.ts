@@ -174,15 +174,16 @@ export const VISION_SCENES: VisionScene[] = [
       title: "Calisthenics, every week",
       lead: "The gym is where I practise discipline when nobody is watching. Calisthenics keeps it simple: my bodyweight, a bar and a plan. The quote on that wall says it well: if you run into a wall, figure out how to climb it.",
       now: [
+        "Muscle-ups are in the bag: now working on a freestanding handstand",
         "Training as a hybrid athlete: strength, running and sport",
         "Gym sessions built around the same consistency I bring to code",
       ],
       plan: [
         "Three calisthenics sessions a week: pull-ups, dips, push-ups and core",
-        "Work toward my first clean muscle-up",
+        "Hold a freestanding handstand for 30 seconds, then start handstand push-ups",
         "Treat sleep and recovery as part of the plan",
       ],
-      doneWhen: "A clean muscle-up, and a year of weeks without skipping.",
+      doneWhen: "A 30-second freestanding handstand, and a year of weeks without skipping.",
     },
   },
   {

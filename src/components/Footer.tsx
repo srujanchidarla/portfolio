@@ -15,6 +15,7 @@ const COLUMNS = [
       { label: "Research", href: "/research" },
       { label: "About", href: "/about" },
       { label: "2027 vision", href: "/2027" },
+      { label: "Bucket list", href: "/bucket-list" },
       { label: "Resume", href: SITE.resumeUrl },
     ],
   },
