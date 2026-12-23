@@ -867,6 +867,48 @@ html[data-theme="light"] .nv__theme-moon {
   margin-top: 30px;
 }
 
+.hx__vision-row {
+  margin-top: 16px;
+}
+
+.hx__vision {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-text-secondary);
+  font: 560 13.5px var(--font-inter);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hx__vision:hover {
+  border-color: var(--c-border-hover);
+  color: var(--c-text);
+}
+
+.hx__vision-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--c-primary-dim);
+  color: var(--c-primary);
+  font: 700 11.5px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.hx__vision-go {
+  transition: transform 0.2s ease;
+}
+
+.hx__vision:hover .hx__vision-go {
+  transform: translate(2px, -2px);
+}
+
 .hx__social-row {
   margin-top: 22px;
 }
@@ -1304,6 +1346,12 @@ html[data-theme="light"] .nv__theme-moon {
 
   .hx__actions {
     order: 6;
+    justify-content: center;
+  }
+
+  .hx__vision-row {
+    order: 6;
+    display: flex;
     justify-content: center;
   }
 

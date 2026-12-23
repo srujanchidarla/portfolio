@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -300,6 +301,14 @@ export default function HeroRecruiter() {
             <button type="button" onClick={openContact} className="btn-secondary">
               Let&apos;s connect
             </button>
+          </div>
+
+          <div className="hx__vision-row hx-in" style={{ animationDelay: "1.1s" }}>
+            <Link href="/2027" className="hx__vision">
+              <span className="hx__vision-tag">2027</span>
+              My vision board
+              <ArrowUpRight size={14} aria-hidden="true" className="hx__vision-go" />
+            </Link>
           </div>
 
           <div className="hx__social-row hx-in" style={{ animationDelay: "1.15s" }}>
