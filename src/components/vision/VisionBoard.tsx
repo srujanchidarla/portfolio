@@ -1,148 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { VISION_LIST, VISION_SCENES } from "@/lib/vision-2027";
 
-type Scene = {
-  id: string;
-  label: string;
-  caption: string;
-  back: string;
-  /** Paper colour of the torn label */
-  tone: "pink" | "yellow" | "blue" | "green" | "red" | "purple";
-  /** Position and size on the 3:2 board, in percent of its width/height */
-  left: number;
-  top: number;
-  width: number;
-  rotate: number;
-  media: ReactNode;
-  /** Photo aspect ratio, width / height */
-  ratio: string;
-};
-
-function Photo({ src, alt, gif = false, position }: { src: string; alt: string; gif?: boolean; position?: string }) {
+function Photo({ src, alt, unoptimized = false, position }: { src: string; alt: string; unoptimized?: boolean; position?: string }) {
   return (
     <Image
       src={src}
       alt={alt}
       fill
       sizes="(max-width: 760px) 90vw, 30vw"
-      unoptimized={gif}
+      unoptimized={unoptimized}
       draggable={false}
       style={{ objectFit: "cover", objectPosition: position ?? "center" }}
     />
   );
 }
-
-const SCENES: Scene[] = [
-  {
-    id: "day-one",
-    label: "Day One",
-    caption: "Full-time software engineer",
-    back: "Badge on, laptop open, my first PR shipped to production, on a team that builds real things.",
-    tone: "yellow",
-    left: 3.5,
-    top: 6,
-    width: 17,
-    rotate: -4,
-    ratio: "4 / 5",
-    media: <Photo src="/images/IMG_5502.jpg" alt="Srujan coding on a laptop in a café" position="center 30%" />,
-  },
-  {
-    id: "badminton",
-    label: "Badminton",
-    caption: "Bronze → gold",
-    back: "Third place last time, with a medal to prove it. In 2027 I'm back on court every week, chasing the top step.",
-    tone: "red",
-    left: 81,
-    top: 6.5,
-    width: 16,
-    rotate: 4,
-    ratio: "4 / 5",
-    media: <Photo src="/images/vision/badminton-bronze.jpg" alt="Srujan and his doubles partner wearing third-place badminton medals" position="center 20%" />,
-  },
-  {
-    id: "mcp-scope",
-    label: "mcp-scope",
-    caption: "First outside contributor",
-    back: "Someone I've never met opens a pull request and I merge it. Open source that other engineers actually use.",
-    tone: "blue",
-    left: 20,
-    top: 37,
-    width: 26,
-    rotate: 2,
-    ratio: "16 / 9",
-    media: <Photo src="/open-source/mcp-scope-demo.gif" alt="mcp-scope showing a live timeline of MCP tool calls" gif />,
-  },
-  {
-    id: "algochronicle",
-    label: "AlgoChronicle",
-    caption: "10,000 learners",
-    back: "A free DSA platform on web, Android and iOS that helps 10,000 people walk into interviews ready.",
-    tone: "green",
-    left: 48,
-    top: 36,
-    width: 22,
-    rotate: -3,
-    ratio: "16 / 10",
-    media: <Photo src="/project-pages/algochronicle-today.jpg" alt="AlgoChronicle's daily practice screen" position="top" />,
-  },
-  {
-    id: "trek",
-    label: "Trek more",
-    caption: "More trails, more summits",
-    back: "Weekends on the trail: new peaks, early starts, and the view from the top that makes every climb worth it.",
-    tone: "green",
-    left: 3,
-    top: 52,
-    width: 15,
-    rotate: 3,
-    ratio: "3 / 4",
-    media: <Photo src="/images/vision/trek-summit.jpg" alt="Srujan with arms wide on top of a rock pinnacle above a forested valley" position="center 30%" />,
-  },
-  {
-    id: "study-build",
-    label: "Study & build",
-    caption: "Tools, sites, apps",
-    back: "Keep learning every week and keep shipping: developer tools, websites and apps that people actually open.",
-    tone: "yellow",
-    left: 20,
-    top: 68,
-    width: 15,
-    rotate: -3,
-    ratio: "1 / 1",
-    media: <Photo src="/images/hero.jpg" alt="Srujan working on a laptop with a coffee" position="center 35%" />,
-  },
-  {
-    id: "explore",
-    label: "Explore the USA",
-    caption: "New states, new maps",
-    back: "More road trips, lakes and national parks, a new city to call home, and Local Guide Level 10 along the way.",
-    tone: "pink",
-    left: 60,
-    top: 64,
-    width: 14,
-    rotate: 3,
-    ratio: "3 / 4",
-    media: <Photo src="/images/vision/explore-lake.jpg" alt="Srujan sitting on a rock beside a mountain lake under low clouds" position="center 60%" />,
-  },
-  {
-    id: "fitness",
-    label: "Fitness",
-    caption: "Calisthenics, every week",
-    back: "Strength I build with my own bodyweight: pull-ups, dips and the discipline that carries into the code.",
-    tone: "purple",
-    left: 80,
-    top: 45,
-    width: 14,
-    rotate: -4,
-    ratio: "4 / 5",
-    media: <Photo src="/media/gym-mindset.jpg" alt="Srujan sitting in a gym under a quote about climbing walls" position="center 40%" />,
-  },
-];
 
 const DIGITS = [
   { d: "2", tone: "ink", rot: -6 },
@@ -199,21 +76,21 @@ export default function VisionBoard() {
           <span>Ship it.</span> <span>Then ship the next one.</span>
         </p>
 
-        {SCENES.map((s) => {
+        {VISION_SCENES.map((s) => {
           const isFlipped = !!flipped[s.id];
           const style = narrow
             ? undefined
             : ({
-                left: `${s.left}%`,
-                top: `${s.top}%`,
-                width: `${s.width}%`,
+                left: `${s.board.left}%`,
+                top: `${s.board.top}%`,
+                width: `${s.board.width}%`,
                 zIndex: order[s.id] ?? 2,
               } as CSSProperties);
           return (
             <motion.div
               key={s.id}
               className="vb-card"
-              style={{ ...style, rotate: s.rotate }}
+              style={{ ...style, rotate: s.board.rotate }}
               drag={!narrow}
               dragConstraints={boardRef}
               dragElastic={0.08}
@@ -229,8 +106,8 @@ export default function VisionBoard() {
             >
               <div className={`vb-flip${isFlipped ? " is-flipped" : ""}`}>
                 <div className="vb-face vb-front">
-                  <div className="vb-photo" style={{ aspectRatio: s.ratio }}>
-                    {s.media}
+                  <div className="vb-photo" style={{ aspectRatio: s.image.ratio }}>
+                    <Photo src={s.image.src} alt={s.image.alt} unoptimized={s.image.unoptimized} position={s.image.position} />
                   </div>
                   <span className={`vb-label vb-tone--${s.tone}`}>{s.label}</span>
                   <p className="vb-caption">{s.caption}</p>
@@ -257,7 +134,7 @@ export default function VisionBoard() {
         >
           <p className="vb-note-title">2027 list</p>
           <ul>
-            {["Offer letter signed", "First outside PR merged", "10,000 learners", "Badminton gold", "New summits", "New states"].map((t) => (
+            {VISION_LIST.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
@@ -281,6 +158,7 @@ export default function VisionBoard() {
           >
             Reset board
           </button>
+          <a href="#story">Read the story ↓</a>
           <Link href="/">srujanchidarla.com</Link>
         </div>
       </div>
