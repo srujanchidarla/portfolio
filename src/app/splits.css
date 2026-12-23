@@ -868,6 +868,9 @@ html[data-theme="light"] .nv__theme-moon {
 }
 
 .hx__vision-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 16px;
 }
 
