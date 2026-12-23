@@ -665,6 +665,7 @@
 .farm3d {
   position: absolute;
   inset: 0;
+  z-index: 0; /* own stacking layer: pins can't draw over the toolbar */
 }
 .farm3d--loading {
   display: grid;
@@ -711,6 +712,7 @@
 }
 .bl-farm-controls {
   position: absolute;
+  z-index: 2;
   left: 14px;
   top: 14px;
   display: flex;
@@ -733,8 +735,157 @@
 .bl-farm-controls button:hover {
   background: #fff;
 }
+.bl-farm-modes {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 26, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+.bl-farm-controls .bl-farm-modes button {
+  background: transparent;
+  color: #e9eedf;
+  box-shadow: none;
+}
+.bl-farm-controls .bl-farm-modes button[aria-pressed="true"] {
+  background: #fffdf7;
+  color: var(--bl-ink);
+}
+.farm3d-canvas:focus {
+  outline: none;
+}
+.farm3d-canvas:focus-visible {
+  outline: 3px solid var(--bl-orange);
+  outline-offset: -3px;
+}
+
+/* info card for the selected pin */
+.bl-farm-card {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 12px;
+  max-width: min(420px, calc(100% - 28px));
+  padding: 14px 38px 14px 14px;
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.96);
+  color: var(--bl-ink);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: bl-card-in 0.3s ease;
+}
+.bl-farm-card div {
+  display: grid;
+  gap: 3px;
+}
+.bl-farm-card strong {
+  font-size: 15.5px;
+}
+.bl-farm-card span:not(.bl-pin) {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4a4238;
+}
+.bl-farm-card .bl-telugu-line {
+  color: var(--bl-green);
+}
+.bl-farm-card .bl-pin {
+  cursor: default;
+}
+.bl-farm-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(29, 26, 22, 0.08);
+  color: var(--bl-ink);
+  cursor: pointer;
+}
+@keyframes bl-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* walk mode: places bar */
+.bl-farm-places {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  pointer-events: none;
+}
+.bl-farm-here {
+  margin: 0 0 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.bl-farm-place-list {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.bl-farm-place-list::-webkit-scrollbar {
+  display: none;
+}
+.bl-farm-place-list button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.55);
+  color: #fff;
+  font: 600 13px var(--font-outfit-var), system-ui, sans-serif;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.bl-farm-place-list button:hover {
+  background: rgba(20, 20, 20, 0.8);
+}
+.bl-farm-place-list button.is-here {
+  background: #fffdf7;
+  border-color: #fffdf7;
+  color: var(--bl-ink);
+}
+.bl-farm-stage.is-walk .bl-farm-hint {
+  top: 60px;
+  bottom: auto;
+}
+
+/* full screen */
+.bl-farm-stage.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+  border-radius: 0;
+}
+.bl-noscroll,
+.bl-noscroll body {
+  overflow: hidden;
+}
+
 .bl-farm-hint {
   position: absolute;
+  z-index: 1;
   right: 14px;
   bottom: 12px;
   margin: 0;
@@ -913,8 +1064,19 @@
     height: 21px;
     font-size: 10.5px;
   }
-  .bl-farm-hint {
+  .bl-farm-hint,
+  .bl-farm-optional {
     display: none;
+  }
+  .bl-farm-controls {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    gap: 6px;
+  }
+  .bl-farm-controls button {
+    padding: 7px 10px;
+    font-size: 12.5px;
   }
   .bl-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
