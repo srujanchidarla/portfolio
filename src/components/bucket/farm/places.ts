@@ -80,7 +80,7 @@ export const PLACES: Place[] = [
   { id: "tree", label: "Under the big tree", inside: false, at: [4.2, 0, 17.4], look: [8, 1.6, 14] },
   { id: "lawn", label: "Front lawn", inside: false, at: [3.5, 0, 15], look: [0, 6.5, 3] },
   { id: "verandah", label: "Front verandah", inside: false, at: [0, 0.3, 9.4], look: [0, 1.6, 4] },
-  { id: "living", label: "Living room", inside: true, at: [-0.2, 0, 6.2], look: [-4, 1.1, 3.2] },
+  { id: "living", label: "Living room", inside: true, at: [-1.5, 0, 5.4], look: [-4, 1.4, 2.2] },
   { id: "kitchen", label: "Kitchen", inside: true, at: [1.3, 0, 3], look: [5.6, 1.2, 4.6] },
   { id: "bedroom1", label: "Bedroom 1", inside: true, at: [-1.4, 0, 1.4], look: [-5, 0.8, 0.2] },
   { id: "stairs", label: "Stairs", inside: true, at: [-0.05, 0, 0.1], look: [5, 3.6, 0] },
