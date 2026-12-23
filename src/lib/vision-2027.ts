@@ -22,6 +22,8 @@ export type VisionScene = {
     plan: string[];
     doneWhen: string;
     link?: { href: string; label: string };
+    /** Optional photo collage shown instead of the single image in the story section */
+    gallery?: { src: string; alt: string; caption: string }[];
   };
 };
 
@@ -192,17 +194,18 @@ export const VISION_SCENES: VisionScene[] = [
     tone: "blue",
     board: { left: 79.5, top: 79.5, width: 12, rotate: 3 },
     image: {
-      src: "/images/vision/eat-well.svg",
-      alt: "An illustration of a cutting board with an avocado, eggs, tomatoes, greens and a water bottle",
+      src: "/images/vision/food/avocado-egg-toast.jpg",
+      alt: "Two slices of toast, one with mashed avocado and one with a fried egg",
       ratio: "4 / 3",
-      unoptimized: true,
+      position: "center 40%",
     },
     story: {
       title: "Eat well, stay healthy",
       lead: "Training only works if what I eat keeps up with it. Long coding days make it easy to skip meals and run on coffee, so in 2027 food, water and sleep get the same planning as everything else on this board.",
       now: [
-        "Training regularly, which makes nutrition the next thing to get right",
-        "Coffee is a constant on long coding days: it's in two of the photos on this page",
+        "Already cooking at home: dal with spinach, chicken curry, avocado toast, overnight oats and sweet potato",
+        "Eggs on almost every plate: protein first, every meal",
+        "Coffee is still a constant on long coding days: it's in two of the photos on this page",
       ],
       plan: [
         "Cook most meals at home, with protein and vegetables in every one",
@@ -210,6 +213,33 @@ export const VISION_SCENES: VisionScene[] = [
         "Drink enough water, sleep 7–8 hours, and book a yearly check-up",
       ],
       doneWhen: "Healthy habits that last the whole year, not just January.",
+      gallery: [
+        {
+          src: "/images/vision/food/dal-spinach-eggs.jpg",
+          alt: "Rice with dal and spinach, spiced potatoes and three boiled eggs",
+          caption: "Dal, spinach & eggs",
+        },
+        {
+          src: "/images/vision/food/avocado-egg-toast.jpg",
+          alt: "Toast with mashed avocado next to toast with a fried egg",
+          caption: "Avocado & egg toast",
+        },
+        {
+          src: "/images/vision/food/overnight-oats-berries.jpg",
+          alt: "Overnight oats with strawberries and blueberries",
+          caption: "Oats & berries",
+        },
+        {
+          src: "/images/vision/food/chicken-curry-eggs.jpg",
+          alt: "Chicken curry with rice and two boiled eggs",
+          caption: "Chicken curry & eggs",
+        },
+        {
+          src: "/images/vision/food/sweet-potato-eggs.jpg",
+          alt: "Boiled sweet potato slices and halved boiled eggs",
+          caption: "Sweet potato & eggs",
+        },
+      ],
     },
   },
   {
