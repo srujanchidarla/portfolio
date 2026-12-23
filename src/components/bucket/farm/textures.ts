@@ -132,7 +132,26 @@ export function createTextures(maxAnisotropy: number) {
     speckle(ctx, s, r, ["rgba(0,0,0,0.06)", "rgba(0,0,0,0.1)"], 1800, 1.5);
   });
 
-  const all = { grass, soil, tile, wood, plaster, stone, fabric };
+  const azolla = make(256, 8, (ctx, s, r) => {
+    ctx.fillStyle = "#3f8f2f";
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 900; i++) {
+      ctx.fillStyle = ["#5fb546", "#7cc95a", "#4c9e36", "#8fd06a"][Math.floor(r() * 4)];
+      ctx.beginPath();
+      ctx.arc(r() * s, r() * s, 2 + r() * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  // gas pipe: yellow with darker dashes that scroll to show the flow
+  const gas = make(64, 9, (ctx, s) => {
+    ctx.fillStyle = "#f2c230";
+    ctx.fillRect(0, 0, s, s);
+    ctx.fillStyle = "#c98a10";
+    ctx.fillRect(0, 0, s * 0.3, s);
+  });
+
+  const all = { grass, soil, tile, wood, plaster, stone, fabric, azolla, gas };
   Object.values(all).forEach((t) => (t.anisotropy = Math.min(8, maxAnisotropy)));
   return all;
 }

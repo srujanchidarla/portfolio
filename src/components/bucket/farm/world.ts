@@ -541,9 +541,10 @@ export function buildWorld(scene: THREE.Scene, tex: FarmTextures) {
     g.rotation.y = Math.PI / 2;
     collide(x - 0.45, x + 0.45, z - 1.5, z + 1.0, 0, 1.6);
   };
-  cow(-22.5, -6.5, C.white, C.black);
-  cow(-20, -6.3, 0xb07a4a);
-  cow(-17.5, -6.6, 0x2b2b2b);
+  cow(-23, -6.5, C.white, C.black);
+  cow(-21, -6.3, 0xb07a4a);
+  cow(-19, -6.5, 0xe8dccb, 0x8a5a34);
+  cow(-17, -6.6, 0x2b2b2b); // buffalo
 
   /* ── biogas plant + slurry pit (12) ── */
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xd8d2c4));
@@ -554,27 +555,213 @@ export function buildWorld(scene: THREE.Scene, tex: FarmTextures) {
   cyl(0.08, 0.08, 1.2, mat(C.metal), -14.5, 1.9, -7.5, 6);
   box(1.6, 0.08, 1.1, mat(0x6b4a2a), -12.4, 0.05, -7.5);
 
-  /* ── hen coop (13) next to the fish pond (14) ── */
-  solid(2.6, 1.6, 2, mat(C.wood), -22, 1.1, 7);
-  const coopRoof = box(3, 0.18, 2.4, roofM, -22, 2.05, 7);
-  coopRoof.rotation.z = 0.15;
-  const run = new THREE.Mesh(new THREE.BoxGeometry(4, 1.2, 3), new THREE.MeshStandardMaterial({ color: 0xcfd6dc, transparent: true, opacity: 0.35, wireframe: true }));
-  run.position.set(-22, 0.6, 9.6);
-  scene.add(run);
-  collide(-24, -20, 8.1, 11.1, 0, 1.2);
-  [[-23, 9.2], [-21.6, 10.2], [-22.4, 10.6], [-20.9, 9.1]].forEach(([x, z]) => {
-    ball(0.24, mat(C.white), x, 0.26, z);
-    ball(0.08, mat(0xd9412f), x + 0.15, 0.5, z);
-  });
-  const fishPond = new THREE.Mesh(new THREE.BoxGeometry(6, 0.12, 4), waterM);
+  /* ── 4-in-1 pond: fish (14) + ducks, chicken shed on stilts above it (13) ── */
+  const animated: ((t: number) => void)[] = [];
+  const fishPond = new THREE.Mesh(new THREE.BoxGeometry(8, 0.12, 5), waterM);
   fishPond.position.set(-21, 0.06, 15);
   scene.add(fishPond);
-  box(6.4, 0.2, 0.2, stoneTexM, -21, 0.1, 12.9);
-  box(6.4, 0.2, 0.2, stoneTexM, -21, 0.1, 17.1);
-  box(0.2, 0.2, 4.4, stoneTexM, -24.1, 0.1, 15);
-  box(0.2, 0.2, 4.4, stoneTexM, -17.9, 0.1, 15);
-  collide(-24.2, -17.8, 12.8, 17.2, 0, 0.8);
-  [[-22.5, 14.4], [-19.8, 15.6], [-21.2, 16.1]].forEach(([x, z]) => box(0.45, 0.06, 0.16, mat(0xf2a93a), x, 0.14, z));
+  box(8.4, 0.22, 0.22, stoneTexM, -21, 0.11, 12.4);
+  box(8.4, 0.22, 0.22, stoneTexM, -21, 0.11, 17.6);
+  box(0.22, 0.22, 5.4, stoneTexM, -25.1, 0.11, 15);
+  box(0.22, 0.22, 5.4, stoneTexM, -16.9, 0.11, 15);
+  collide(-25.3, -16.7, 12.2, 17.8, 0, 0.8);
+  [[-22.8, 13.4], [-24, 16.6]].forEach(([x, z]) => box(0.45, 0.06, 0.16, mat(0xf2a93a), x, 0.14, z));
+
+  // chicken shed on stilts over the east half of the pond
+  const shedX = -19.4;
+  const shedZ = 15;
+  const FLOOR = 1.7;
+  [[-1.5, -1.2], [1.5, -1.2], [-1.5, 1.2], [1.5, 1.2]].forEach(([dx, dz]) => cyl(0.09, 0.09, 3.3, mat(C.woodDark), shedX + dx, 1.65, shedZ + dz, 6));
+  for (let i = 0; i < 9; i++) box(3.2, 0.06, 0.2, mat(C.wood), shedX, FLOOR, shedZ - 1.25 + i * 0.31); // slatted floor
+  box(3.2, 0.45, 0.06, mat(C.wood), shedX, FLOOR + 0.25, shedZ - 1.3);
+  box(3.2, 0.45, 0.06, mat(C.wood), shedX, FLOOR + 0.25, shedZ + 1.3);
+  box(0.06, 0.45, 2.6, mat(C.wood), shedX - 1.6, FLOOR + 0.25, shedZ);
+  const meshM = new THREE.MeshStandardMaterial({ color: 0xd9dee2, wireframe: true, transparent: true, opacity: 0.45 });
+  const coopMesh = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.0, 2.6, 8, 3, 6), meshM);
+  coopMesh.position.set(shedX, FLOOR + 0.95, shedZ);
+  coopMesh.raycast = () => {};
+  scene.add(coopMesh);
+  const coopRoof = box(3.8, 0.12, 3.2, roofM, shedX, FLOOR + 1.6, shedZ);
+  coopRoof.rotation.z = 0.12;
+  const ramp = box(2.0, 0.06, 0.5, mat(C.wood), -16.95, 0.95, shedZ);
+  ramp.rotation.z = -0.82;
+  for (let i = 0; i < 5; i++) {
+    ball(0.2, mat(C.white), shedX - 1 + i * 0.5, FLOOR + 0.22, shedZ + (i % 2 ? 0.5 : -0.4));
+    ball(0.07, mat(0xd9412f), shedX - 0.88 + i * 0.5, FLOOR + 0.42, shedZ + (i % 2 ? 0.5 : -0.4));
+  }
+  // droppings falling through the slats, and ripples where they land: free fish food
+  const dropM = mat(0x5b4026);
+  const rippleM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false });
+  for (let i = 0; i < 5; i++) {
+    const dx = shedX - 1.2 + ((i * 0.61) % 2.4);
+    const dz = shedZ - 0.9 + ((i * 0.83) % 1.8);
+    const drop = ball(0.045, dropM, dx, FLOOR, dz);
+    drop.castShadow = false;
+    const ripple = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.14, 24), rippleM.clone());
+    ripple.rotation.x = -Math.PI / 2;
+    ripple.position.set(dx, 0.13, dz);
+    ripple.raycast = () => {};
+    scene.add(ripple);
+    const phase = i * 0.53;
+    animated.push((t) => {
+      const k = ((t * 0.38 + phase) % 1 + 1) % 1;
+      if (k < 0.4) {
+        const f = k / 0.4;
+        drop.visible = true;
+        drop.position.y = FLOOR - (FLOOR - 0.12) * f * f;
+        ripple.visible = false;
+      } else {
+        drop.visible = false;
+        const r = (k - 0.4) / 0.6;
+        ripple.visible = true;
+        ripple.scale.setScalar(1 + r * 5);
+        (ripple.material as THREE.MeshBasicMaterial).opacity = 0.55 * (1 - r);
+      }
+    });
+  }
+  // ducks paddling on the west half: they stir the water and eat insects
+  const duck = (color: number, cx: number, cz: number, r: number, speed: number, phase: number) => {
+    const g = new THREE.Group();
+    scene.add(g);
+    const body = ball(0.26, mat(color), 0, 0.22, 0, g);
+    body.scale.set(1.35, 0.75, 0.85);
+    ball(0.13, mat(color === C.white ? C.white : 0x2f6b3a), 0.28, 0.45, 0, g);
+    box(0.12, 0.04, 0.08, mat(0xf2a33a), 0.42, 0.43, 0, g);
+    animated.push((t) => {
+      const a = t * speed + phase;
+      g.position.set(cx + Math.cos(a) * r, 0.02 + Math.sin(t * 3 + phase) * 0.02, cz + Math.sin(a) * r);
+      g.rotation.y = -a - Math.PI / 2 * Math.sign(speed);
+    });
+  };
+  duck(C.white, -23, 15, 1.2, 0.35, 0);
+  duck(C.white, -23, 15, 1.2, 0.35, 1.3);
+  duck(0x8a6a44, -22.6, 14.6, 0.8, -0.5, 0.4);
+  duck(C.white, -23.4, 15.6, 0.6, 0.6, 2.2);
+
+  // vegetables on the pond banks (22): watered from the pond, leftovers go to the chickens
+  const vegBed = (x: number, z: number, w: number, d: number) => {
+    box(w, 0.18, d, texMat(tex.soil, w / 2, d / 2), x, 0.09, z);
+    const along = w > d;
+    const n = Math.floor((along ? w : d) / 0.5);
+    for (let i = 0; i < n; i++) {
+      const px = along ? x - w / 2 + 0.25 + i * 0.5 : x;
+      const pz = along ? z : z - d / 2 + 0.25 + i * 0.5;
+      ball(0.2, leafMat(i % 3 ? 0x4f9a3a : 0x6aa84a), px, 0.32, pz);
+      if (i % 3 === 1) ball(0.08, mat([0xd9412f, 0x6b2f6b, 0xf2c13a][Math.floor(i / 3) % 3]), px + 0.12, 0.4, pz + 0.1); // tomato, brinjal, okra
+    }
+  };
+  vegBed(-21, 18.6, 7.6, 0.9);
+  vegBed(-26.2, 15, 0.9, 4.6);
+
+  /* ── azolla tank (21): floating fern, doubles in ~3 days, protein feed ── */
+  const brickM = texMat(tex.stone, 1, 0.3, { color: 0xc98b6b });
+  box(2.6, 0.38, 0.14, brickM, -14.6, 0.19, 14.6);
+  box(2.6, 0.38, 0.14, brickM, -14.6, 0.19, 16.4);
+  box(0.14, 0.38, 1.9, brickM, -15.85, 0.19, 15.5);
+  box(0.14, 0.38, 1.9, brickM, -13.35, 0.19, 15.5);
+  box(2.4, 0.04, 1.7, texMat(tex.azolla, 2, 1.4, { roughness: 0.6 }), -14.6, 0.3, 15.5).castShadow = false;
+  collide(-15.95, -13.25, 14.5, 16.5, 0, 0.4);
+
+  /* ── goats on a raised slatted manche (19) ── */
+  const mx = -22.5;
+  const mz = 6.8;
+  const DECK = 1.2;
+  [[-2, -1.5], [0, -1.5], [2, -1.5], [-2, 1.5], [0, 1.5], [2, 1.5]].forEach(([dx, dz]) => cyl(0.1, 0.1, 3.1, mat(C.woodDark), mx + dx, 1.55, mz + dz, 6));
+  for (let i = 0; i < 11; i++) box(4.1, 0.06, 0.22, mat(C.wood), mx, DECK, mz - 1.45 + i * 0.29);
+  [DECK + 0.35, DECK + 0.75].forEach((y) => {
+    box(4.1, 0.07, 0.07, mat(C.wood), mx, y, mz - 1.5);
+    box(4.1, 0.07, 0.07, mat(C.wood), mx, y, mz + 1.5);
+    box(0.07, 0.07, 3.0, mat(C.wood), mx - 2.05, y, mz);
+  });
+  const goatRoof = box(4.8, 0.14, 3.8, roofM, mx, 3.15, mz);
+  goatRoof.rotation.x = -0.1;
+  const goatRamp = box(2.2, 0.06, 0.8, mat(C.wood), mx + 2.95, DECK / 2 + 0.03, mz + 0.4);
+  goatRamp.rotation.z = -0.57;
+  // droppings collect underneath
+  box(3.6, 0.02, 2.6, mat(0x6e6a5a), mx, 0.02, mz);
+  for (let i = 0; i < 22; i++) ball(0.05, dropM, mx - 1.5 + ((i * 0.73) % 3), 0.05, mz - 1 + ((i * 0.47) % 2));
+  collide(mx - 2.15, mx + 2.15, mz - 1.6, mz + 1.6, 0, 3.2);
+  const goat = (x: number, z: number, color: number, rot: number, phase: number) => {
+    const g = new THREE.Group();
+    g.position.set(x, DECK + 0.03, z);
+    g.rotation.y = rot;
+    scene.add(g);
+    box(0.8, 0.38, 0.34, mat(color), 0, 0.55, 0, g);
+    [[-0.3, -0.12], [0.3, -0.12], [-0.3, 0.12], [0.3, 0.12]].forEach(([lx, lz]) => box(0.08, 0.38, 0.08, mat(color), lx, 0.19, lz, g));
+    const head = new THREE.Group();
+    head.position.set(0.42, 0.72, 0);
+    g.add(head);
+    box(0.3, 0.22, 0.2, mat(color), 0.1, 0, 0, head);
+    box(0.06, 0.16, 0.04, mat(0x3a3a3a), 0.02, 0.17, -0.06, head);
+    box(0.06, 0.16, 0.04, mat(0x3a3a3a), 0.02, 0.17, 0.06, head);
+    box(0.05, 0.1, 0.05, mat(0xd9d2c4), 0.2, -0.13, 0, head);
+    animated.push((t) => (head.rotation.z = -0.25 + Math.max(0, Math.sin(t * 0.9 + phase)) * 0.55));
+  };
+  goat(mx - 1, mz - 0.6, 0x8a5a34, 0.2, 0);
+  goat(mx + 0.4, mz + 0.5, C.white, -2.6, 1.7);
+  goat(mx + 1.1, mz - 0.7, 0x2a2a2a, 0.9, 3.1);
+
+  /* ── Napier grass plot (20): slurry + goat droppings in, green fodder out every ~45 days ── */
+  walkable(box(17.2, 0.06, 9.4, texMat(tex.soil, 6, 3.3), -20, 0.03, -15.9));
+  const bladeGeo = new THREE.ConeGeometry(0.045, 1, 3);
+  bladeGeo.translate(0, 0.5, 0);
+  const blades = new THREE.InstancedMesh(bladeGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), 1300);
+  let b = 0;
+  let bseed = 11;
+  const brnd = () => ((bseed = (bseed * 16807) % 2147483647) - 1) / 2147483646;
+  const bd = new THREE.Object3D();
+  const bc = new THREE.Color();
+  for (let x = -28.1; x < -11.8 && b < 1300; x += 0.95)
+    for (let z = -20.2; z < -11.5 && b < 1300; z += 0.95) {
+      const cut = x < -23; // the freshly cut strip, growing back
+      for (let k = 0; k < 7 && b < 1300; k++) {
+        bd.position.set(x + (brnd() - 0.5) * 0.4, 0.05, z + (brnd() - 0.5) * 0.4);
+        bd.rotation.set((brnd() - 0.5) * 0.5, brnd() * Math.PI, (brnd() - 0.5) * 0.5);
+        const h = cut ? 0.3 + brnd() * 0.25 : 1.5 + brnd() * 0.7;
+        bd.scale.set(1, h, 1);
+        bd.updateMatrix();
+        blades.setMatrixAt(b, bd.matrix);
+        blades.setColorAt(b, bc.setHSL(0.26 + brnd() * 0.04, 0.55, (cut ? 0.32 : 0.24) + brnd() * 0.08));
+        b++;
+      }
+    }
+  blades.count = b;
+  blades.castShadow = true;
+  blades.receiveShadow = true;
+  blades.raycast = () => {};
+  scene.add(blades);
+  // slurry channel from the biogas pit into the grass
+  box(0.4, 0.04, 3.6, mat(0x4a3520, { roughness: 0.5 }), -12.4, 0.03, -9.6);
+  box(0.08, 0.12, 3.6, stoneTexM, -12.64, 0.06, -9.6);
+  box(0.08, 0.12, 3.6, stoneTexM, -12.16, 0.06, -9.6);
+
+  /* ── biogas pipe to the kitchen stove: free cooking gas ── */
+  const pipePts = [
+    [-14.5, 2.45, -7.5], [-14.5, 2.45, -5.2], [-14.5, 0.4, -5.2], [-14.5, 0.4, -4.7],
+    [6.5, 0.4, -4.7], [6.5, 0.4, 3.0], [5.95, 0.4, 3.0],
+  ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  const pipePath = new THREE.CurvePath<THREE.Vector3>();
+  for (let i = 0; i < pipePts.length - 1; i++) pipePath.add(new THREE.LineCurve3(pipePts[i], pipePts[i + 1]));
+  const pipeLen = pipePath.getLength();
+  const gasTex = tiled(tex.gas, pipeLen / 0.6, 1);
+  ownTextures.push(gasTex);
+  const pipe = new THREE.Mesh(new THREE.TubeGeometry(pipePath, 600, 0.06, 8, false), new THREE.MeshStandardMaterial({ map: gasTex, roughness: 0.45, metalness: 0.2 }));
+  pipe.castShadow = true;
+  pipe.raycast = () => {};
+  scene.add(pipe);
+  for (let x = -13; x < 6; x += 3) box(0.08, 0.36, 0.08, mat(C.metal), x, 0.18, -4.7);
+  for (let z = -3; z < 3; z += 3) box(0.08, 0.36, 0.08, mat(C.metal), 6.5, 0.18, z);
+  animated.push((t) => (gasTex.offset.x = -t * 0.9));
+  // blue flames on the hob, and a pot on one burner
+  const flameM = new THREE.MeshBasicMaterial({ color: 0x4aa8ff, transparent: true, opacity: 0.85 });
+  [2.85, 3.15].forEach((z, i) => {
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.1, 10, 1, true), flameM);
+    flame.position.set(5.45, 0.995, z);
+    flame.raycast = () => {};
+    scene.add(flame);
+    animated.push((t) => flame.scale.set(1, 0.8 + Math.abs(Math.sin(t * 13 + i * 2)) * 0.5, 1));
+  });
+  cyl(0.14, 0.12, 0.16, mat(0xb8bec4, { metalness: 0.8, roughness: 0.25 }), 5.45, 1.13, 2.85, 16);
 
   /* ── parking shed with tractor, car, bike (16) ── */
   [[15.5, 7], [24.5, 7], [15.5, 13], [24.5, 13]].forEach(([x, z]) => {
@@ -604,7 +791,7 @@ export function buildWorld(scene: THREE.Scene, tex: FarmTextures) {
   box(1.1, 1.9, 0.1, mat(C.wood), 20, 0.95, 3.12);
 
   /* ── extra trees ── */
-  [[-26, -16], [-26, 19], [26, 18], [-14, 19], [13, 19]].forEach(([x, z], i) => {
+  [[-27.6, -0.5], [-27.8, 20], [26, 18], [-9.5, 20.6], [13, 19]].forEach(([x, z], i) => {
     cyl(0.25, 0.35, 2, mat(C.woodDark), x, 1, z, 7);
     ball(1.5 + (i % 2) * 0.4, leafMat(i % 2 ? C.leafLight : C.leaf), x, 3, z);
     collide(x - 0.4, x + 0.4, z - 0.4, z + 0.4, 0, 3);
@@ -613,7 +800,8 @@ export function buildWorld(scene: THREE.Scene, tex: FarmTextures) {
   /* ── grass tufts (instanced; skipped where things stand) ── */
   const keepOut: [number, number, number, number][] = [
     [-6.6, 6.6, -3.8, 9.6], [-10, 28.5, -21, -8.2], [-9.6, -4.4, 10.4, 15.6], [5.4, 10.6, 11.4, 16.6],
-    [-24.5, -17.5, 12.5, 17.5], [-24.5, -19.5, 5.5, 11.5], [-25, -12, -10, -2.5], [15, 25, 6.5, 13.5],
+    [-25.6, -16.4, 11.9, 19.3], [-27, -25.4, 12.4, 17.6], [-25, -17.6, 4.8, 8.8], [-16.2, -13, 14.2, 16.8],
+    [-29, -11, -21, -10.8], [-12.9, -11.9, -11.4, -7], [-25, -12, -10, -2.5], [-15, 7, -5, -4.4], [6.2, 6.8, -5, 3.2], [15, 25, 6.5, 13.5],
     [17.5, 22.5, -0.2, 3.4], [-13.5, -10.5, -2.5, 3], [-8.2, -5.8, -4.4, -2], [6.5, 8.5, -8.6, -1.4],
   ];
   const onPath = (x: number, z: number) => z > 7 && z < 22.5 && Math.abs(x - curve.getPointAt(Math.min(1, Math.max(0, (22 - z) / 14.4))).x) < 1.1;
@@ -660,7 +848,9 @@ export function buildWorld(scene: THREE.Scene, tex: FarmTextures) {
   stars.raycast = () => {};
   scene.add(stars);
 
-  return { physics, walkables, ownTextures, lampHeads, lampLights, roomLights, ceilingLamps, glassM, stars };
+  const update = (t: number) => animated.forEach((fn) => fn(t));
+
+  return { physics, walkables, ownTextures, lampHeads, lampLights, roomLights, ceilingLamps, glassM, stars, update };
 }
 
 export type World = ReturnType<typeof buildWorld>;

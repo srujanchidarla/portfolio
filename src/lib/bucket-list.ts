@@ -694,7 +694,7 @@ export const BUCKET_ITEMS: BucketItem[] = [
     category: "build",
     status: "someday",
     icon: "House",
-    info: "A self-sufficient farmhouse in my village: solar power, rainwater, cows, hens, fish and green fields from the balcony.",
+    info: "A self-sufficient farmhouse in my village: solar power, rainwater, a 4-in-1 farm (cows, goats, chickens and ducks over a fish pond) and green fields from the balcony.",
     tip: "Full plan and a 3D model below.",
   },
 ];
@@ -750,7 +750,7 @@ export const FARM_GROUPS: FarmGroup[] = [
   },
   {
     id: "shade",
-    title: "Shade and sitting",
+    title: "Trees and shade",
     icon: "Trees",
     features: [
       {
@@ -760,6 +760,7 @@ export const FARM_GROUPS: FarmGroup[] = [
         telugu: "chettu kinda konni nulaka manchaalu",
         translation: "a few rope cots under the tree",
       },
+      { pin: 15, title: "Fruit trees on the field edges", detail: "Mango, guava, lemon and coconut." },
     ],
   },
   {
@@ -795,20 +796,51 @@ export const FARM_GROUPS: FarmGroup[] = [
   },
   {
     id: "farm",
-    title: "Farm and animals",
+    title: "The 4-in-1 farm",
     icon: "Fish",
     features: [
-      { pin: 11, title: "Cattle shed", detail: "Cows and buffaloes for our own milk." },
+      { pin: 11, title: "Cattle shed", detail: "Three or four cows and a buffalo for our own milk, every day." },
       {
         pin: 12,
-        title: "Biogas plant",
-        detail: "Cow dung becomes cooking gas; the leftover slurry is reused as compost for the fields.",
+        title: "Biogas plant, piped to the kitchen",
+        detail: "Dung from 3–4 cows is enough for free cooking gas. A pipe runs from the dome straight to the stove, and the leftover slurry feeds the Napier grass.",
         telugu: "Daani pakkane oka biogas plant pedathaanu",
         translation: "Right next to it I'll put a biogas plant",
       },
-      { pin: 13, title: "Hen coop", detail: "Free-range hens for fresh eggs every day." },
-      { pin: 14, title: "Small fish pond", detail: "A pond stocked with fish." },
-      { pin: 15, title: "Fruit trees on the field edges", detail: "Mango, guava, lemon and coconut." },
+      {
+        pin: 13,
+        title: "Chicken shed built over the pond",
+        detail: "On stilts with a slatted floor, so the droppings fall straight into the water as free fish food. Eggs every day.",
+        telugu: "Kolla retta neellalo paduthundi. Adhe chepalaki FREE FOOD",
+        translation: "Chicken droppings fall into the water. That's free food for the fish",
+      },
+      {
+        pin: 14,
+        title: "Fish pond with ducks",
+        detail: "A small dug pond stocked with fingerlings. Ducks swim on it, stirring the water (more oxygen) and eating the insects.",
+        telugu: "Avi eedhuthu neellani kadhilisthaayi, purugulni tinesthaayi",
+        translation: "As they swim they stir the water and eat the insects",
+      },
+      {
+        pin: 19,
+        title: "Goats on a raised manche",
+        detail: "A slatted platform on stilts keeps the goats dry and clean. Droppings fall through for easy collection and go to the grass. Goats sell well at festival time.",
+      },
+      {
+        pin: 20,
+        title: "Napier grass plot",
+        detail: "Fed by biogas slurry and goat droppings. Ready to cut about every 45 days as green fodder for the cows and goats.",
+        telugu: "45 rojulakosaari",
+        translation: "once every 45 days",
+      },
+      {
+        pin: 21,
+        title: "Azolla tank",
+        detail: "A tiny floating fern grown in a shallow tank. It doubles in about 3 days and is protein feed for the chickens, ducks and cows.",
+        telugu: "3 rojullo DOUBLE avuthundi",
+        translation: "it doubles in 3 days",
+      },
+      { pin: 22, title: "Vegetables on the pond banks", detail: "Beds along the pond edge, watered from the pond. The leftover leaves go to the chickens." },
     ],
   },
   {
@@ -832,10 +864,8 @@ export const FARM_GROUPS: FarmGroup[] = [
     title: "Ideas to add",
     icon: "Sparkles",
     features: [
-      { suggested: true, title: "Integrated fish + poultry", detail: "Put the hen coop beside the pond: droppings feed the fish, and the pond water feeds the crops. A classic low-cost farm loop." },
       { suggested: true, title: "Vermicompost pits", detail: "Earthworms turn kitchen and farm waste into rich compost alongside the biogas slurry." },
       { suggested: true, title: "Beehives", detail: "Bees pollinate the mango, guava and coconut trees, and you get your own honey." },
-      { suggested: true, title: "Fodder plot", detail: "A patch of Napier grass so the cattle have green fodder all year." },
       { suggested: true, title: "Kitchen herb garden", detail: "Curry leaves, mint, coriander and chillies right outside the kitchen door." },
       { suggested: true, title: "Greywater reuse", detail: "Filter kitchen and bath water through a reed bed and send it to the garden." },
       { suggested: true, title: "Cool by design", detail: "A deep verandah, cross-ventilation, high ceilings, a light-coloured roof and local materials keep the house cool without AC." },

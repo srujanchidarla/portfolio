@@ -545,6 +545,7 @@ export default function Farm3D(props: Props) {
     renderer.setAnimationLoop(() => {
       timer.update();
       const dt = Math.min(timer.getDelta(), 0.1);
+      if (visible) world.update(timer.getElapsed());
       if (!visible && !renderer.xr.isPresenting) return;
       if (!renderer.xr.isPresenting) {
         if (tween) {
