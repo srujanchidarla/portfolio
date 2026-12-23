@@ -159,6 +159,9 @@ export default function VisionBoard() {
             Reset board
           </button>
           <a href="#story">Read the story ↓</a>
+          <Link href="/bucket-list" className="vb-action-bucket">
+            Bucket list →
+          </Link>
           <Link href="/">srujanchidarla.com</Link>
         </div>
       </div>
