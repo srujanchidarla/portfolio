@@ -40,23 +40,47 @@ function Scene({ scene, index }: { scene: VisionScene; index: number }) {
   const portrait = image.ratio !== "16 / 9" && image.ratio !== "16 / 10";
   return (
     <article id={`vs-${scene.id}`} className={`vs-scene${index % 2 ? " vs-scene--flip" : ""}`}>
-      <figure
-        className={`vs-photo${portrait ? " vs-photo--portrait" : ""}`}
-        style={{ "--tilt": `${index % 2 ? 2 : -2}deg` } as CSSProperties}
-      >
-        <div className="vs-photo-frame" style={{ aspectRatio: image.ratio }}>
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(max-width: 860px) 92vw, 45vw"
-            unoptimized={image.unoptimized}
-            style={{ objectFit: "cover", objectPosition: image.position ?? "center" }}
-          />
-        </div>
-        <figcaption>{scene.caption}</figcaption>
-        <span className="vs-tape" aria-hidden />
-      </figure>
+      {story.gallery ? (
+        <figure
+          className="vs-photo vs-photo--portrait vs-gallery"
+          style={{ "--tilt": `${index % 2 ? 2 : -2}deg` } as CSSProperties}
+        >
+          <ul className="vs-gallery-grid">
+            {story.gallery.map((g, gi) => (
+              <li key={g.src} className={gi === 0 ? "vs-gallery-lead" : undefined}>
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  fill
+                  sizes={gi === 0 ? "(max-width: 860px) 92vw, 440px" : "(max-width: 860px) 46vw, 220px"}
+                  style={{ objectFit: "cover" }}
+                />
+                <span>{g.caption}</span>
+              </li>
+            ))}
+          </ul>
+          <figcaption>{scene.caption}</figcaption>
+          <span className="vs-tape" aria-hidden />
+        </figure>
+      ) : (
+        <figure
+          className={`vs-photo${portrait ? " vs-photo--portrait" : ""}`}
+          style={{ "--tilt": `${index % 2 ? 2 : -2}deg` } as CSSProperties}
+        >
+          <div className="vs-photo-frame" style={{ aspectRatio: image.ratio }}>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 860px) 92vw, 45vw"
+              unoptimized={image.unoptimized}
+              style={{ objectFit: "cover", objectPosition: image.position ?? "center" }}
+            />
+          </div>
+          <figcaption>{scene.caption}</figcaption>
+          <span className="vs-tape" aria-hidden />
+        </figure>
+      )}
 
       <div className="vs-copy">
         <span className={`vs-chip vb-tone--${scene.tone}`}>
