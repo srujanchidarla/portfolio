@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Moon, Sun, Tag, RotateCw, Pause, Footprints, Map as MapIcon, Maximize2, Minimize2, Glasses, X } from "lucide-react";
 import { FARM_GROUPS, type FarmFeature } from "@/lib/bucket-list";
 import { BucketIconView } from "./icons";
+import FarmCycle from "./FarmCycle";
 import { PLACES } from "./farm/places";
 import type { FarmApi, FarmMode, FarmRequest } from "./Farm3D";
 
@@ -96,8 +97,8 @@ export default function Farmhouse() {
           <p className="bl-eyebrow">The big build</p>
           <h2 id="bl-farm-heading">My dream farmhouse</h2>
           <p>
-            A home in my own village that mostly runs itself: sun for power, rain for water, cows for milk and gas, hens
-            and fish, and green fields from the balcony. Tap a number to fly to it, or switch to <strong>Walk inside</strong>{" "}
+            A home in my own village that mostly runs itself: sun for power, rain for water, a 4-in-1 farm where every
+            animal&apos;s waste feeds another, and green fields from the balcony. Tap a number to fly to it, or switch to <strong>Walk inside</strong>{" "}
             to roam the garden and every room, street-view style.
           </p>
         </header>
@@ -204,6 +205,8 @@ export default function Farmhouse() {
           </p>
           <footer>Real peace of mind is in your own village.</footer>
         </blockquote>
+
+        <FarmCycle onPin={focusPinFromList} />
 
         <div className="bl-farm-groups">
           {FARM_GROUPS.map((group) => (

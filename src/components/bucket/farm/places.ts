@@ -20,12 +20,16 @@ export const PINS: Record<number, Vec3> = {
   10: [10, 1.2, -14],
   11: [-20, 4.6, -6],
   12: [-13.6, 2.2, -7.5],
-  13: [-22, 3.4, 7],
-  14: [-21, 1.2, 15],
+  13: [-19.6, 4.3, 15],
+  14: [-23.4, 1.2, 14.2],
   15: [24.1, 7.8, -20.6],
   16: [20, 4.6, 10],
   17: [20, 4.2, 1.6],
   18: [0, 3.6, 22],
+  19: [-22.5, 4.4, 6.6],
+  20: [-20, 3, -16],
+  21: [-14.6, 1.3, 15.5],
+  22: [-21, 1.1, 19],
 };
 
 /**
@@ -46,12 +50,16 @@ export const PIN_VIEWS: Record<number, { target: Vec3; azimuth: number; polar: n
   10: { target: [10, 0, -14.5], azimuth: 160, polar: 55, distance: 34 },
   11: { target: [-20, 1.5, -6], azimuth: -95, polar: 66, distance: 20 },
   12: { target: [-14, 0.8, -7.5], azimuth: -150, polar: 60, distance: 15 },
-  13: { target: [-22, 1, 8], azimuth: -55, polar: 60, distance: 16 },
-  14: { target: [-21, 0, 15], azimuth: -20, polar: 55, distance: 17 },
+  13: { target: [-19.6, 1.6, 15], azimuth: 30, polar: 62, distance: 14 },
+  14: { target: [-22, 0.3, 15], azimuth: 20, polar: 56, distance: 15 },
   15: { target: [22, 3, -19], azimuth: 125, polar: 66, distance: 26 },
   16: { target: [20, 1.5, 10], azimuth: 40, polar: 66, distance: 22 },
   17: { target: [20, 1.5, 1.6], azimuth: 65, polar: 66, distance: 17 },
   18: { target: [0, 1.5, 22], azimuth: 0, polar: 72, distance: 18 },
+  19: { target: [-22.5, 1.5, 6.6], azimuth: 55, polar: 64, distance: 14 },
+  20: { target: [-20, 1, -15.5], azimuth: 118, polar: 58, distance: 21 },
+  21: { target: [-14.6, 0.2, 15.5], azimuth: 10, polar: 50, distance: 9 },
+  22: { target: [-21, 0.3, 18.6], azimuth: 15, polar: 56, distance: 14 },
 };
 
 export type Place = {
@@ -83,7 +91,9 @@ export const PLACES: Place[] = [
   { id: "fields", label: "Fields", inside: false, at: [7.5, 0, -7.4], look: [12, 0.2, -16] },
   { id: "water", label: "Tank & borewell", inside: false, at: [-8.6, 0, 4], look: [-12, 4.5, -1] },
   { id: "shed", label: "Cattle shed & biogas", inside: false, at: [-14.5, 0, -1.6], look: [-20, 1, -6.5] },
-  { id: "hens", label: "Hens & fish pond", inside: false, at: [-17.2, 0, 10.6], look: [-22, 0.5, 11] },
+  { id: "pond4", label: "4-in-1 pond", inside: false, at: [-15.4, 0, 11.2], look: [-20.5, 1.2, 15.2] },
+  { id: "goats", label: "Goats on the manche", inside: false, at: [-17.4, 0, 4.4], look: [-22.5, 1.4, 6.8] },
+  { id: "napier", label: "Napier grass", inside: false, at: [-14.4, 0, -10.2], look: [-22, 0.8, -16] },
   { id: "parking", label: "Parking & store", inside: false, at: [16.5, 0, 17], look: [20, 1, 9] },
 ];
 
@@ -101,12 +111,16 @@ export const PIN_PLACE: Record<number, string> = {
   10: "fields",
   11: "shed",
   12: "shed",
-  13: "hens",
-  14: "hens",
+  13: "pond4",
+  14: "pond4",
   15: "fields",
   16: "parking",
   17: "parking",
   18: "gate",
+  19: "goats",
+  20: "napier",
+  21: "pond4",
+  22: "pond4",
 };
 
 export const EYE_HEIGHT = 1.62;
