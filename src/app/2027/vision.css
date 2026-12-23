@@ -308,6 +308,7 @@
 }
 .vb-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .vb-actions button,
@@ -324,6 +325,15 @@
 .vb-actions button:hover,
 .vb-actions a:hover {
   background: rgba(243, 234, 216, 0.1);
+}
+.vb-actions .vb-action-bucket {
+  border-color: var(--vb-yellow);
+  background: var(--vb-yellow);
+  color: var(--vb-ink);
+  font-weight: 600;
+}
+.vb-actions .vb-action-bucket:hover {
+  background: #ffdb55;
 }
 
 /* ---------- phones: stacked, tap to flip ---------- */
